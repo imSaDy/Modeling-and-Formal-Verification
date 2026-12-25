@@ -10,6 +10,20 @@
 #endif
 
 mtype = { EXECUTE, SUCCESS, FAILURE, COMPENSATE, COMPENSATED, TERMINATE, ACK };
+// COMPENSATED also names the state recorded before sending that reply.
+mtype = { NOT_STARTED, APPLIED, FAILED };
+mtype = { PENDING, COMMITTING, COMMITTED, ABORTING, ABORTED };
+
+// Service sid owns serviceState[sid], indexed by transaction ID.
+typedef ServiceState {
+    mtype subtransaction[M] = NOT_STARTED;
+    bool terminated[M] = false;
+}
+ServiceState serviceState[N];
+
+// Only the coordinator for tid writes these entries.
+mtype transactionState[M] = PENDING;
+bool protocolDone[M] = false;
 
 // The channel index identifies the service. Each transaction has at most
 // one outstanding request per service, so M slots suffice in each direction.

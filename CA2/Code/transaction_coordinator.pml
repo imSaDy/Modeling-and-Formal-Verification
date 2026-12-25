@@ -9,6 +9,7 @@ proctype TransactionCoordinator(byte tid) {
         if
         :: replies[sid]??SUCCESS,eval(tid) -> sid++
         :: replies[sid]??FAILURE,eval(tid) ->
+            transactionState[tid] = ABORTING;
             // Undo the successful prefix in reverse order.
             do
             :: sid > 0 ->
@@ -17,9 +18,13 @@ proctype TransactionCoordinator(byte tid) {
                 replies[sid]??COMPENSATED,eval(tid)
             :: else -> break
             od;
+            transactionState[tid] = ABORTED;
             break
         fi
-    :: else -> break
+    :: else ->
+        transactionState[tid] = COMMITTING;
+        transactionState[tid] = COMMITTED;
+        break
     od;
 
     // Notify even the services skipped after a failure.
@@ -28,5 +33,6 @@ proctype TransactionCoordinator(byte tid) {
     }
     for (sid : 0 .. N-1) {
         replies[sid]??ACK,eval(tid)
-    }
+    };
+    protocolDone[tid] = true
 }
