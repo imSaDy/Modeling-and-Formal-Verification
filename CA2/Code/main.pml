@@ -30,6 +30,10 @@ bool protocolDone[M] = false;
 chan requests[N] = [M] of { mtype, byte };
 chan replies[N]  = [M] of { mtype, byte };
 
+#include "properties.pml"
+#ifndef RETRY_DEMO
+#include "compensation.pml"
+#endif
 #include "service.pml"
 #include "transaction_coordinator.pml"
 
@@ -42,5 +46,12 @@ init {
         for (i : 0 .. M-1) {
             run TransactionCoordinator(i)
         }
+    }
+
+    // P1/P10: when no process can move, every coordinator must be done.
+    // The normal protocol has bounded loops and no retry transitions.
+    timeout;
+    for (i : 0 .. M-1) {
+        assert(protocolDone[i])
     }
 }

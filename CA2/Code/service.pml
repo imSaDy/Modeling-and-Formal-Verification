@@ -5,6 +5,7 @@ proctype Service(byte sid) {
 end_idle:
     do
     :: requests[sid]?EXECUTE,tid ->
+        check_execution(sid, tid);
         if
         :: serviceState[sid].subtransaction[tid] = APPLIED ->
             replies[sid]!SUCCESS,tid
@@ -12,9 +13,11 @@ end_idle:
             replies[sid]!FAILURE,tid
         fi
     :: requests[sid]?COMPENSATE,tid ->
-        serviceState[sid].subtransaction[tid] = COMPENSATED;
-        replies[sid]!COMPENSATED,tid
+        check_compensation(sid, tid);
+        handle_compensation(sid, tid)
     :: requests[sid]?TERMINATE,tid ->
+        assert(!serviceState[sid].terminated[tid]); // P8: only once
+        check_outcome(sid, tid);
         serviceState[sid].terminated[tid] = true;
         replies[sid]!ACK,tid
     od
