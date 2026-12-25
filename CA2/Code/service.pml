@@ -16,7 +16,7 @@ end_idle:
         check_compensation(sid, tid);
         handle_compensation(sid, tid)
     :: requests[sid]?TERMINATE,tid ->
-        assert(!serviceState[sid].terminated[tid]); // P8: only once
+        assert(!serviceState[sid].terminated[tid]); // P8.3
         check_outcome(sid, tid);
         serviceState[sid].terminated[tid] = true;
         replies[sid]!ACK,tid

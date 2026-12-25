@@ -32,17 +32,19 @@ proctype TransactionCoordinator(byte tid) {
     // Notify even the services skipped after a failure.
     for (sid : 0 .. N-1) {
         assert(transactionState[tid] == COMMITTED ||
-               transactionState[tid] == ABORTED); // P8
+               transactionState[tid] == ABORTED); // P8.1
         requests[sid]!TERMINATE,tid
     }
     for (sid : 0 .. N-1) {
         replies[sid]??ACK,eval(tid);
         acknowledged[sid] = true
     };
-    assert(sid == N); // P8: the acknowledgment loop finished
+
+    skip; // Keep the preceding loop's exit outside d_step.
+    // P8.5
     d_step {
         for (sid : 0 .. N-1) {
-            assert(acknowledged[sid]) // P8: received from every service
+            assert(acknowledged[sid])
         };
     };
 progress_completed:

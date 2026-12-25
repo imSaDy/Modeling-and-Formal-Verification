@@ -3,20 +3,20 @@
 // keep both parties active forever without finishing recovery.
 #define RETRY_DEMO
 
-inline handle_compensation(s, t) {
+inline handle_compensation(sid, tid) {
     if
-    :: serviceState[s].subtransaction[t] = COMPENSATED ->
-        replies[s]!COMPENSATED,t
-    :: replies[s]!FAILURE,t
+    :: serviceState[sid].subtransaction[tid] = COMPENSATED ->
+        replies[sid]!COMPENSATED,tid
+    :: replies[sid]!FAILURE,tid
     fi
 }
 
-inline request_compensation(s, t) {
+inline request_compensation(sid, tid) {
     do
-    :: requests[s]!COMPENSATE,t ->
+    :: requests[sid]!COMPENSATE,tid ->
         if
-        :: replies[s]??COMPENSATED,eval(t) -> break
-        :: replies[s]??FAILURE,eval(t) -> skip
+        :: replies[sid]??COMPENSATED,eval(tid) -> break
+        :: replies[sid]??FAILURE,eval(tid) -> skip
         fi
     od
 }

@@ -1,9 +1,9 @@
-inline handle_compensation(s, t) {
-    serviceState[s].subtransaction[t] = COMPENSATED;
-    replies[s]!COMPENSATED,t
+inline handle_compensation(sid, tid) {
+    serviceState[sid].subtransaction[tid] = COMPENSATED;
+    replies[sid]!COMPENSATED,tid
 }
 
-inline request_compensation(s, t) {
-    requests[s]!COMPENSATE,t;
-    replies[s]??COMPENSATED,eval(t)
+inline request_compensation(sid, tid) {
+    requests[sid]!COMPENSATE,tid;
+    replies[sid]??COMPENSATED,eval(tid)
 }
