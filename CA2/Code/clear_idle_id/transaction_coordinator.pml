@@ -2,8 +2,6 @@ proctype TransactionCoordinator(byte tid) {
     byte sid = 0;
     bool acknowledged[N] = false;
 
-    // sid counts successful steps. Select only our own replies, even
-    // when another transaction's reply is at the head of the queue.
     do
     :: sid < N ->
         requests[sid]!EXECUTE,tid;
@@ -11,7 +9,6 @@ proctype TransactionCoordinator(byte tid) {
         :: replies[sid]??SUCCESS,eval(tid) -> sid++
         :: replies[sid]??FAILURE,eval(tid) ->
             transactionState[tid] = ABORTING;
-            // Undo the successful prefix in reverse order.
             do
             :: sid > 0 ->
                 sid--;
@@ -29,7 +26,6 @@ proctype TransactionCoordinator(byte tid) {
 
     check_decision(tid);
 
-    // Notify even the services skipped after a failure.
     for (sid : 0 .. N-1) {
         assert(transactionState[tid] == COMMITTED ||
                transactionState[tid] == ABORTED); // P8.1
@@ -40,13 +36,13 @@ proctype TransactionCoordinator(byte tid) {
         acknowledged[sid] = true
     };
 
-    skip; // Keep the preceding loop's exit outside d_step.
+    skip;
     // P8.5
     d_step {
         for (sid : 0 .. N-1) {
             assert(acknowledged[sid])
         };
     };
-progress_completed:
-    protocolDone[tid] = true
+progress_completed: // P10, P11
+    protocolDone[tid] = true // P8.5, P10
 }

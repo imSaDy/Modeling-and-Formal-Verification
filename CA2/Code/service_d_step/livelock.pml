@@ -1,8 +1,7 @@
-// Optional P11 variant. Run instead of main.pml with N >= 2.
-// A failed attempt leaves the effect APPLIED. Repeated failures can
-// keep both parties active forever without finishing recovery.
+// P11
 #define RETRY_DEMO
 
+// P11
 inline handle_compensation(sid, tid) {
     if
     :: serviceState[sid].subtransaction[tid] = COMPENSATED ->

@@ -1,8 +1,7 @@
 proctype Service(byte sid) {
     byte tid;
 
-    // An idle shared service is a valid end state when all clients finish.
-end_idle:
+end_idle: // P1
     do
     :: requests[sid]?EXECUTE,tid ->
         check_execution(sid, tid);
@@ -18,7 +17,7 @@ end_idle:
     :: requests[sid]?TERMINATE,tid ->
         d_step {
             assert(!serviceState[sid].terminated[tid]); // P8.3
-            check_outcome(sid, tid);
+            check_outcome(sid, tid); // P8.2
             serviceState[sid].terminated[tid] = true;
         };
         replies[sid]!ACK,tid
