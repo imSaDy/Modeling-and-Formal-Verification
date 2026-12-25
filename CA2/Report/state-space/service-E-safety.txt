@@ -1,0 +1,40 @@
+$ spin -a -DN=3 -DM=2 -DCOMPACT_SERVICE main.pml
+$ gcc -O2 -DMEMLIM=2048 -DSAFETY -o pan pan.c
+$ ./pan -m10000 -w22 -q
+Depth=     188 States=    1e+06 Transitions= 1.75e+06 Memory=   154.702	t=     1.44 R=   7e+05
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	- (none specified)
+	assertion violations	+
+	cycle checks       	- (disabled by -DSAFETY)
+	invalid end states	+
+
+State-vector 140 byte, depth reached 188, errors: 0
+  1413132 states, stored
+  1069876 states, matched
+  2483008 transitions (= stored+matched)
+       20 atomic steps
+hash conflicts:    104703 (resolved)
+
+Stats on memory usage (in Megabytes):
+  226.408	equivalent memory usage for states (stored*(State-vector + overhead))
+  172.666	actual memory usage for states (compression: 76.26%)
+         	state-vector as stored = 100 byte + 28 byte overhead
+   32.000	memory used for hash table (-w22)
+    0.534	memory used for DFS stack (-m10000)
+  205.093	total actual memory usage
+
+
+unreached in proctype Service
+	main.pml:31, state 59, "-end-"
+	(1 of 59 states)
+unreached in proctype TransactionCoordinator
+	(0 of 80 states)
+unreached in init
+	(0 of 30 states)
+
+pan: elapsed time 2.12 seconds
+pan: rate  666571.7 states/second

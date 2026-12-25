@@ -28,7 +28,7 @@ spin: trail ends after 68 steps
 		queue 3 (replies[0]): 
 		queue 4 (replies[1]): 
  68:	proc  3 (TransactionCoordinator:1) livelock.pml:17 (state 14)
- 68:	proc  2 (Service:1) service.pml:6 (state 51) <valid end state>
+ 68:	proc  2 (Service:1) service.pml:6 (state 58) <valid end state>
  68:	proc  1 (Service:1) livelock.pml:6 (state 44)
  68:	proc  0 (:init::1) main.pml:53 (state 20)
 4 processes created

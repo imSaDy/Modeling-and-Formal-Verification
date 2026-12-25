@@ -1,0 +1,51 @@
+$ spin -a -DN=3 -DM=2 -DCLEAR_IDLE_ID main.pml
+$ gcc -O2 -DMEMLIM=2048 -DNP -DNOFAIR -o pan pan.c
+$ ./pan -m10000 -w22 -l
+Depth=     338 States=    1e+06 Transitions=  2.4e+06 Memory=    93.765	t=     0.68 R=   1e+06
+Depth=     338 States=    2e+06 Transitions= 4.87e+06 Memory=   154.800	t=     1.37 R=   1e+06
+Depth=     364 States=    3e+06 Transitions= 7.32e+06 Memory=   215.835	t=     2.11 R=   1e+06
+Depth=     364 States=    4e+06 Transitions= 9.78e+06 Memory=   276.870	t=     2.86 R=   1e+06
+Depth=     364 States=    5e+06 Transitions= 1.22e+07 Memory=   337.905	t=     3.66 R=   1e+06
+Depth=     364 States=    6e+06 Transitions= 1.46e+07 Memory=   398.940	t=     4.47 R=   1e+06
+Depth=     364 States=    7e+06 Transitions= 1.71e+07 Memory=   459.976	t=     5.27 R=   1e+06
+Depth=     367 States=    8e+06 Transitions=  2.1e+07 Memory=   580.093	t=        7 R=   1e+06
+Depth=     393 States=    9e+06 Transitions= 2.49e+07 Memory=   701.187	t=     8.99 R=   1e+06
+pan: resizing hashtable to -w24..  done
+Depth=     393 States=    1e+07 Transitions= 2.87e+07 Memory=   946.081	t=     11.1 R=   9e+05
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (:np_:)
+	assertion violations	+ (if within scope of claim)
+	non-progress cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 148 byte, depth reached 393, errors: 0
+  7088989 states, stored (1.06239e+07 visited)
+ 20580102 states, matched
+ 31204027 transitions (= visited+matched)
+       40 atomic steps
+hash conflicts:   7894965 (resolved)
+
+Stats on memory usage (in Megabytes):
+ 1189.863	equivalent memory usage for states (stored*(State-vector + overhead))
+  893.480	actual memory usage for states (compression: 75.09%)
+         	state-vector as stored = 104 byte + 28 byte overhead
+  128.000	memory used for hash table (-w24)
+    0.534	memory used for DFS stack (-m10000)
+ 1021.862	total actual memory usage
+
+
+unreached in proctype Service
+	main.pml:37, state 58, "assert(0)"
+	main.pml:31, state 70, "-end-"
+	(2 of 70 states)
+unreached in proctype TransactionCoordinator
+	(0 of 80 states)
+unreached in init
+	(0 of 30 states)
+
+pan: elapsed time 12.1 seconds
+pan: rate 880192.63 states/second

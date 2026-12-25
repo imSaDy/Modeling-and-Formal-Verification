@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run with bash verify.sh [N M]. Keep pan files and trails out of the project.
+# Verify the baseline with bash verify.sh [N M]. Keep pan files and trails out of the project.
 set -eu
 cd "$(dirname "$0")"
 n=${1:-3}
@@ -9,7 +9,7 @@ out="$PWD/../Report/verification"
 mkdir -p "$out"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-cp ./*.pml "$work/"
+cp baseline/*.pml "$work/"
 cd "$work"
 
 run_check() {

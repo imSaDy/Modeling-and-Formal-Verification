@@ -1,0 +1,40 @@
+$ spin -a -DN=2 -DM=2 main.pml
+$ gcc -O2 -DMEMLIM=2048 -DNP -DNOFAIR -o pan pan.c
+$ ./pan -m10000 -w22 -l
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (:np_:)
+	assertion violations	+ (if within scope of claim)
+	non-progress cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 104 byte, depth reached 278, errors: 0
+   286919 states, stored (428506 visited)
+   598090 states, matched
+  1026596 transitions (= visited+matched)
+       34 atomic steps
+hash conflicts:     11516 (resolved)
+
+Stats on memory usage (in Megabytes):
+   36.119	equivalent memory usage for states (stored*(State-vector + overhead))
+   28.712	actual memory usage for states (compression: 79.49%)
+         	state-vector as stored = 77 byte + 28 byte overhead
+   32.000	memory used for hash table (-w22)
+    0.534	memory used for DFS stack (-m10000)
+   61.147	total actual memory usage
+
+
+unreached in proctype Service
+	main.pml:37, state 49, "assert(0)"
+	main.pml:24, state 58, "-end-"
+	(2 of 58 states)
+unreached in proctype TransactionCoordinator
+	(0 of 80 states)
+unreached in init
+	(0 of 30 states)
+
+pan: elapsed time 0.74 seconds
+pan: rate 579062.16 states/second

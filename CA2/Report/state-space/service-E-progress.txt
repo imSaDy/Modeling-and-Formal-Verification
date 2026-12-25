@@ -1,0 +1,43 @@
+$ spin -a -DN=3 -DM=2 -DCOMPACT_SERVICE main.pml
+$ gcc -O2 -DMEMLIM=2048 -DNP -DNOFAIR -o pan pan.c
+$ ./pan -m10000 -w22 -l
+Depth=     328 States=    1e+06 Transitions= 2.25e+06 Memory=    93.765	t=     1.82 R=   5e+05
+Depth=     328 States=    2e+06 Transitions= 4.49e+06 Memory=   154.800	t=      3.8 R=   5e+05
+Depth=     331 States=    3e+06 Transitions= 7.04e+06 Memory=   229.995	t=     6.31 R=   5e+05
+Depth=     357 States=    4e+06 Transitions= 1.05e+07 Memory=   349.526	t=     10.2 R=   4e+05
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (:np_:)
+	assertion violations	+ (if within scope of claim)
+	non-progress cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 148 byte, depth reached 357, errors: 0
+  2832251 states, stored (4.23808e+06 visited)
+  7068736 states, matched
+ 11306818 transitions (= visited+matched)
+       40 atomic steps
+hash conflicts:   1435888 (resolved)
+
+Stats on memory usage (in Megabytes):
+  475.384	equivalent memory usage for states (stored*(State-vector + overhead))
+  345.817	actual memory usage for states (compression: 72.74%)
+         	state-vector as stored = 100 byte + 28 byte overhead
+   32.000	memory used for hash table (-w22)
+    0.534	memory used for DFS stack (-m10000)
+  378.237	total actual memory usage
+
+
+unreached in proctype Service
+	main.pml:31, state 59, "-end-"
+	(1 of 59 states)
+unreached in proctype TransactionCoordinator
+	(0 of 80 states)
+unreached in init
+	(0 of 30 states)
+
+pan: elapsed time 11.1 seconds
+pan: rate 381122.48 states/second
